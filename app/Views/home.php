@@ -201,6 +201,13 @@
                                 </svg>
                                 <span class="d-none d-lg-inline">Migrations</span>
                             </button>
+                            <button type="button" role="tab" data-bs-toggle="pill"
+                                class="text-center text-lg-start text-light nav-link" data-bs-target="#v-pills-tasks">
+                                <svg class="bi">
+                                    <use xlink:href="<?= get_bi_path('clock') ?>"></use>
+                                </svg>
+                                <span class="d-none d-lg-inline">Planification des tâches</span>
+                            </button>
                         </div>
                     </div>
                     <div class="col-12 col-lg-9 col-md-11">

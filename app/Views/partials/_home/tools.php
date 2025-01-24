@@ -109,3 +109,17 @@ public function up(): void
     </div>
 </div>
 
+<div role="tabpanel" tabindex="0" class="tab-pane fade" id="v-pills-tasks">
+    <h3 class="font-weight-bold mt-4 mt-md-0">Planification des tâches</h3>
+    <div class="mt-4">
+        <p>Planifiez des tâches et des commandes récurrentes à l'aide d'une syntaxe expressive et dites adieu aux fichiers de configuration compliqués :</p>
+        <pre><code class="language-php">
+$schedule->command('inspire')->hourly();       </code></pre>
+        <p>Le planificateur de BlitzPHP peut même gérer plusieurs environnements et offre une prévention intégrée des chevauchements :</p>
+        <pre><code class="language-php">
+$schedule->command('inspire')
+    ->daily()
+    ->environments('development');       </code></pre>
+        <p><a href="<?= link_to('docs.version', DEFAULT_VERSION, 'planification-des-taches') ?>">En savoir plus</a> .</p>
+    </div>
+</div>
