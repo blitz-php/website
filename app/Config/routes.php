@@ -15,7 +15,7 @@ use App\Controllers\PageController;
 use BlitzPHP\Facades\Route;
 
 Route::addPlaceholder([
-    'version' => 'dev|\d+\.(?:\d+|x)',
+    'version' => 'dev|\d+\.(?:\d+|x)|\d+\.x\-devs',
     'page'    => '[a-z0-9-]+',
 ]);
 

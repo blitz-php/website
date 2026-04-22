@@ -150,6 +150,7 @@ class Documentation
     public static function getDocVersions(): array
     {
         return array_unique([
+            '1.x-devs'        => '1.x-devs',
             // 'master'        => 'Master',
             DEFAULT_VERSION => DEFAULT_VERSION,
         ]);
