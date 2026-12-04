@@ -16,11 +16,11 @@
         }
     },
     "require": {
-        "blitz-php/framework": "^0.12",
-        "league/commonmark": "^2.4"
+        "blitz-php/framework": "^1.0.14-rc",
+        "league/commonmark": "^2.10"
     },
     "require-dev": {
-        "filp/whoops": "^2.15"
+        "filp/whoops": "^2.19"
     },
     "prefer-stable": true,
     "config": {

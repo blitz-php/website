@@ -1,4 +1,5 @@
 <?php
+
 use BlitzPHP\Http\MiddlewareQueue;
 
 /**
@@ -14,8 +15,19 @@ return [
      * @var array<string, string>
      */
     'aliases' => [
-        'body-parser' => \BlitzPHP\Middlewares\BodyParser::class,
-        'cors'        => \BlitzPHP\Middlewares\Cors::class,
+        'body-parser'   => \BlitzPHP\Middlewares\BodyParser::class,
+        'cors'          => \BlitzPHP\Middlewares\Cors::class,
+        'secureheaders' => \BlitzPHP\Middlewares\SecureHeaders::class,
+    ],
+
+    'groups' => [
+        'api'   => [],
+        'web'   => [
+            \App\Middlewares\VerifyCsrfToken::class,
+            \BlitzPHP\Middlewares\FileViewer::class, // Affichage des fichiers uploadés
+            \BlitzPHP\Middlewares\PerformanceMetrics::class, // Mesures de performances
+            \BlitzPHP\Middlewares\PageCache::class, // Mise en cache des pages Web
+        ],
     ],
 
     /**
@@ -23,16 +35,10 @@ return [
      * 
      * @var array<string|Closure|class-string>
      */
-    'globals' => [], 
-
-    /**
-     * Liste des alias de middlewares toujours appliqués à chaque requête.
-     * 
-     * @var array<string|Closure|class-string>
-     */
-    'groups' => [
-        'web' => [],
-        'api' => [],
+    'globals' => [
+        \BlitzPHP\Middlewares\ForceHTTPS::class, // Forcer les requêtes sécurisées globales
+        \App\Middlewares\EncryptCookies::class,
+        'web',
     ],
 
     /**
@@ -42,6 +48,5 @@ return [
      */
     'build' => function (MiddlewareQueue $queue) {
         
-        // $queue->insertBefore('app', 'body-parser');
     },
 ];

@@ -4,31 +4,21 @@ namespace App\Commands;
 
 use BlitzPHP\Cli\Console\Command;
 use BlitzPHP\Facades\Fs;
+use Override;
 use Symfony\Component\Finder\SplFileInfo;
 
 class PublishDocsAssets extends Command
 {
-    /** @var string Groupe auquel appartient la commande */
-    protected $group = 'App';
+    protected string $group = 'App';
 
-    /** @var string Nom de la commande */
-    protected $name = 'app:publish:assets';
+    protected string $name = 'app:publish:assets';
 
-    /** @var string Description de la commande */
-    protected $description = 'Publie les assets de la documentation dans le dossier public';
-
-    /** @var array Arguments de la commande */
-    protected $arguments = [];
-
-    /** @var array Options de la commande */
-    protected $options = [];
+    protected string $description = 'Publie les assets de la documentation dans le dossier public';
 
     /**
-     * Execution de la commande
-     *
-     * @param array $params
+     * {@inheritDoc}
      */
-    public function execute(array $params)
+    public function handle()
     {
         if (! is_dir($base_path = resource_path('docs'))) {
             return EXIT_SUCCESS;
