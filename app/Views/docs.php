@@ -36,6 +36,8 @@
             <div id="guide-content" class="docs_main">
                 <?= $content ?>
             </div>
+
+            <?= $this->insert('chapter-navigation') ?>
         </div>
     </main>
 </div>

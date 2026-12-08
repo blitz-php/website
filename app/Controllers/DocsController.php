@@ -99,6 +99,7 @@ class DocsController extends ApplicationController
         return view('docs', [
             'metadata'        => $metadata,
             'indexes'         => $this->docs->getIndex($version, $language),
+            'chapterNavigation' => $this->docs->getAdjacentPages($version, $language, $sectionPage),
             'content'         => $content,
             'currentVersion'  => $version,
             'versions'        => Documentation::getDocVersions(),

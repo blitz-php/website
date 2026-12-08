@@ -45,6 +45,38 @@ class Documentation
     } 
 
     /**
+     * Get the available chapters immediately before and after the given page.
+     */
+    public function getAdjacentPages(string $version, string $language, string $page): array
+    {
+        $pages = [];
+
+        foreach ($this->getIndex($version, $language) as $section => $chapters) {
+            foreach ($chapters as $title => $url) {
+                $slug = basename((string) parse_url($url, PHP_URL_PATH));
+
+                if (isset($pages[$slug]) || ! $this->sectionExists($version, $language, $slug)) {
+                    continue;
+                }
+
+                $pages[$slug] = [
+                    'slug'    => $slug,
+                    'title'   => $title,
+                    'section' => $section,
+                ];
+            }
+        }
+
+        $pages = array_values($pages);
+        $currentPage = array_search($page, array_column($pages, 'slug'), true);
+
+        return [
+            'previous' => $currentPage !== false && $currentPage > 0 ? $pages[$currentPage - 1] : null,
+            'next'     => $currentPage !== false && isset($pages[$currentPage + 1]) ? $pages[$currentPage + 1] : null,
+        ];
+    }
+
+    /**
      * Get the array based index representation of the documentation.
      */
     public function indexArray(string $version, string $language): array
