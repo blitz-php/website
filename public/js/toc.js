@@ -9,6 +9,7 @@ TOC.prototype.slugify = function(text) {
 };
 
 TOC.prototype.buildStructure = function() {
+    this.uls[0].className = 'nav flex-column';
     const titles = this.container.querySelectorAll('h2, h3');
 
     let lastLvl = 0;
@@ -27,6 +28,7 @@ TOC.prototype.buildStructure = function() {
 
         const a = document.createElement('a');
         a.setAttribute('href', `#${id}`);
+        a.className = 'nav-link';
 
         const hashtag = document.createElement('a');
         hashtag.classList = 'anchor-link';
@@ -39,6 +41,7 @@ TOC.prototype.buildStructure = function() {
         li.appendChild(a);
         if (! this.uls[lvl - 1]) {
             const ul = document.createElement('ul');
+            ul.className = 'nav flex-column';
             this.uls[lvl - 1] = ul;  
             this.uls[lvl - 2].lastChild.appendChild(ul);
         }

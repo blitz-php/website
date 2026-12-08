@@ -7,71 +7,98 @@
 (() => {
   'use strict'
 
-  const storedTheme = localStorage.getItem('theme')
+  	const themes = ["light", "dark", "auto"];
+  	const getStoredTheme = () => {
+    	try {
+            const theme = localStorage.getItem("theme");
+            return themes.includes(theme) ? theme : null;
+		} catch {
+            return null;
+		}
+  	};
+	const setStoredTheme = (theme) => {
+		try {
+			localStorage.setItem("theme", theme);
+		} catch {
+			// Storage can be blocked; the theme still applies for this page.
+		}
+	};
+	const getPreferredTheme = () => {
+		const storedTheme = getStoredTheme();
+		if (storedTheme) return storedTheme;
+		return "auto";
+	};
+	const resolveTheme = (theme) => {
+		if (theme === "auto") {
+			return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+		}
+		return theme;
+	};
+	const setTheme = (theme) => {
+		const resolved = resolveTheme(theme);
+		if (document.documentElement.getAttribute("data-bs-theme") !== resolved) {
+			document.documentElement.setAttribute("data-bs-theme", resolved);
+		}
+	};
 
-  const getPreferredTheme = () => {
-    if (storedTheme) {
-      return storedTheme
-    }
+  	setTheme(getPreferredTheme());
 
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  }
+	const showActiveTheme = (theme, focus = false) => {
+		// Every theme toggle (default and compact) owns a menu of
+		// [data-bs-theme-value] buttons, labelled by its trigger button.
+		const menus = new Set();
+		document.querySelectorAll("[data-bs-theme-value]").forEach((button) => {
+			const menu = button.closest(".menu");
+			if (menu) menus.add(menu);
+		});
 
-  const setTheme = function (theme) {
-    if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.setAttribute('data-bs-theme', 'dark')
-    } else {
-      document.documentElement.setAttribute('data-bs-theme', theme)
-    }
-  }
+		menus.forEach((menu) => {
+			const buttons = menu.querySelectorAll("[data-bs-theme-value]");
+            const btnToActive = menu.querySelector(`[data-bs-theme-value="${theme}"]`);
+            if (!btnToActive) return;
 
-  setTheme(getPreferredTheme())
+            buttons.forEach((element) => {
+              	element.classList.remove("active");
+              	element.setAttribute("aria-pressed", "false");
+            });
+            btnToActive.classList.add("active");
+            btnToActive.setAttribute("aria-pressed", "true");
 
-  const showActiveTheme = (theme, focus = false) => {
-    const themeSwitcher = document.querySelector('#bd-theme')
+            const labelledby = menu.getAttribute("aria-labelledby");
+            const themeSwitcher = labelledby ? document.getElementById(labelledby) : null;
+            if (!themeSwitcher) return;
 
-    if (!themeSwitcher) {
-      return
-    }
+            const svgOfActiveBtn = btnToActive.querySelector("svg use")?.getAttribute("href");
+            const activeThemeIcon = themeSwitcher.querySelector(".theme-icon-active use");
+            if (svgOfActiveBtn && activeThemeIcon) {
+              	activeThemeIcon.setAttribute("href", svgOfActiveBtn);
+            }
+            themeSwitcher.setAttribute("aria-label", `Toggle theme (${btnToActive.dataset.bsThemeValue})`);
 
-    const themeSwitcherText = document.querySelector('#bd-theme-text')
-    const activeThemeIcon = document.querySelector('.theme-icon-active use')
-    const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`)
-    const svgOfActiveBtn = btnToActive.querySelector('svg use').getAttribute('href')
+            if (focus) themeSwitcher.focus();
+		});
+	};
+	
+	window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+		const storedTheme = getStoredTheme();
+		if (storedTheme !== "light" && storedTheme !== "dark") {
+			setTheme(getPreferredTheme());
+		}
+	});
 
-    document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
-      element.classList.remove('active')
-      element.setAttribute('aria-pressed', 'false')
-    })
+	window.addEventListener("DOMContentLoaded", () => {
+		showActiveTheme(getPreferredTheme());
 
-    btnToActive.classList.add('active')
-    btnToActive.setAttribute('aria-pressed', 'true')
-    activeThemeIcon.setAttribute('href', svgOfActiveBtn)
-    const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.dataset.bsThemeValue})`
-    themeSwitcher.setAttribute('aria-label', themeSwitcherLabel)
+		document.querySelectorAll("[data-bs-theme-value]").forEach((toggle) => {
+			toggle.addEventListener("click", () => {
+			const theme = toggle.getAttribute("data-bs-theme-value");
+			setStoredTheme(theme);
 
-    if (focus) {
-      themeSwitcher.focus()
-    }
-  }
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (storedTheme !== 'light' || storedTheme !== 'dark') {
-      setTheme(getPreferredTheme())
-    }
-  })
-
-  window.addEventListener('DOMContentLoaded', () => {
-    showActiveTheme(getPreferredTheme())
-
-    document.querySelectorAll('[data-bs-theme-value]')
-      .forEach(toggle => {
-        toggle.addEventListener('click', () => {
-          const theme = toggle.getAttribute('data-bs-theme-value')
-          localStorage.setItem('theme', theme)
-          setTheme(theme)
-          showActiveTheme(theme, true)
-        })
-      })
-  })
-})()
+			requestAnimationFrame(() => {
+				setTheme(theme);
+				showActiveTheme(theme);
+			});
+			});
+		});
+	});
+})();

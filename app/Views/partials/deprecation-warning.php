@@ -1,10 +1,8 @@
 <?php if (!(in_array($currentVersion, ['dev', 'master']) || version_compare($currentVersion, DEFAULT_VERSION) >= 0)): ?>
-<div class="bd-callout bd-callout-danger">
-    <div class="d-flex align-items-center">
-        <svg class="bi">
-            <use xlink:href="<?= get_bi_path('exclamation-triangle-fill') ?>"></use>
-        </svg>
-        <h4 class="ms-2 ">Attention</h4>
+<div class="bd-callout bd-callout-danger">    
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <svg class="bi m-0" style="width: 1.75em; height: 1.75em"><use href="#exclamation-triangle-fill"></use></svg>
+        <h3 class="p-0 m-0">Attention</h3>
     </div>
     <p>
         Vous parcourez la documentation d\'une ancienne version de BlitzPHP.
@@ -16,11 +14,9 @@
 
 <?php if (in_array($currentVersion, ['dev', 'master']) || version_compare($currentVersion, DEFAULT_VERSION) > 0): ?>
 <div class="bd-callout bd-callout-danger">
-    <div class="d-flex align-items-center">
-        <svg class="bi h1">
-            <use xlink:href="<?= get_bi_path('exclamation-triangle-fill') ?>"></use>
-        </svg>
-        <h4 class="ms-2">Attention</h4>
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <svg class="bi m-0" style="width: 1.75em; height: 1.75em"><use href="#exclamation-triangle-fill"></use></svg>
+        <h3 class="p-0 m-0">Attention</h3>
     </div>
     <p>
         Vous parcourez la documentation d'une prochaine version de BlitzPHP.

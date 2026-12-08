@@ -1,10 +1,9 @@
 
-const searchbox = document.getElementById('searchbox-container')
-const searchCancelBtn = document.querySelector('button.DocSearch-Cancel')
-const searchResetBtn = document.querySelector('button.DocSearch-Reset')
-const searchInitBtn = document.querySelector('div.bd-search')
-const searchInput = document.getElementById('docsearch-input')
-const searchResult = document.querySelector('div.DocSearch-Dropdown')
+const searchDialog = document.getElementById('bdSearchDialog')
+const searchInitBtn = document.querySelector('.bd-search-trigger')
+const searchInput = document.getElementById('bdSearchDialog-input')
+const searchResult = document.querySelector('bd-search-results')
+const searchVersion = searchInitBtn?.closest('.bd-search')?.dataset.bdDocsVersion
 
 const fuseOptions = {
 	// isCaseSensitive: false,
@@ -28,6 +27,7 @@ const fuseOptions = {
 };
 
 let fuse = null;
+let searchLoadError = false;
 
 const miniSearch = new MiniSearch({
     idField: 'slug',
@@ -35,59 +35,47 @@ const miniSearch = new MiniSearch({
     storeFields: ['title']
 })
 
-// Chargement des indexes pour la recherches
-window.addEventListener('load', async function() {
-    const version = searchInitBtn.getAttribute('data-bd-docs-version');
+if (searchDialog && searchInitBtn && searchInput && searchResult && searchVersion) {
+    window.addEventListener('load', async function() {
+        try {
+            const response = await fetch(`/docs/${encodeURIComponent(searchVersion)}/index.json`);
+            if (!response.ok) {
+                throw new Error(`Search index request failed with status ${response.status}`);
+            }
 
-    const indexes = await this.fetch(`/docs/${version}/index.json`).then(response => response.json())
+            const indexes = await response.json();
+            fuse = new Fuse(indexes, fuseOptions);
+            miniSearch.addAll(indexes);
+        } catch (error) {
+            searchLoadError = true;
+            console.error('Unable to load the documentation search index.', error);
+            searchResult.innerHTML = '<p class="DocSearch-Help" role="alert">La recherche est momentanément indisponible.</p>';
+        }
+    });
 
-    fuse = new Fuse(indexes, fuseOptions);
-    miniSearch.addAll(indexes)
-})
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.code === 'KeyK') {
+            event.preventDefault();
+            searchInitBtn.click();
+        }
+    });
 
-document.addEventListener('keydown', function(event) {
-    if (event.ctrlKey && event.code === 'KeyK') {
-        event.preventDefault()
-        searchInitBtn.click()
-    }
-});  
+    searchInitBtn.addEventListener('click', function() {
+        window.requestAnimationFrame(() => searchInput.focus());
+    });
 
-searchInitBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    searchbox.classList.remove("d-none");
-    document.body.style.overflow = 'hidden';
-    searchInput.focus();
-})
+    searchInput.addEventListener('input', function() {
+        handleSearch(this.value);
+    });
 
-searchInput.addEventListener('input', function(e) {
-    const query   = this.value
-    handleSearch(query)
-});
-
-searchResetBtn.addEventListener('click', function() {
-    this.setAttribute('hidden', true)
-    searchInput.value = ''
-    searchInput.focus()
-    searchResult.innerHTML = /*html*/`<div class="DocSearch-StartScreen">
-        <p class="DocSearch-Help">Pas de recherche récente</p>
-    </div>`;
-});
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        hideBox();
-    }
-}); searchCancelBtn.addEventListener('click', function() {
-    hideBox();
-}); searchbox.addEventListener('click', function(e) {
-    if (e.target == this) {
-        hideBox()
-    }
-});
-
-function hideBox() {
-    searchbox.classList.add("d-none");
-    document.body.style.overflow = 'auto';
+    searchResult.addEventListener('click', function(event) {
+        const button = event.target.closest('.DocSearch-Prefill');
+        if (button) {
+            suggest(button.textContent);
+        }
+    });
+} else {
+    console.error('The documentation search dialog is missing required elements.');
 }
 
 const renderSearchResults = (results, query) => {
@@ -125,7 +113,7 @@ const renderSearchResults = (results, query) => {
     
         group += /*html*/`<section class="DocSearch-Hits">
             <div class="DocSearch-Hit-source">${key}</div>
-            <ul role="listbox" aria-labelledby="docsearch-label" id="docsearch-list">${data}</ul>
+            <ul role="listbox" aria-labelledby="bdSearchDialog-label" id="docsearch-list">${data}</ul>
         </section>`
     }
 
@@ -150,10 +138,13 @@ const suggest = (suggestion) => {
 const handleSearch = (query) => {
     let results = []
     if (query.length) {
+        if (!fuse) {
+            if (!searchLoadError) {
+                searchResult.innerHTML = '<p class="DocSearch-Help">Chargement de la recherche…</p>';
+            }
+            return;
+        }
         results = fuse.search(query)
-        searchResetBtn.removeAttribute('hidden')
-    } else {
-        searchResetBtn.setAttribute('hidden', true)
     }
     renderSearchResults(results, query)
 }
@@ -167,7 +158,7 @@ const forEmptyResult = (query) => {
         .slice(0, 5)
     
     let suggestions = suggest.map(({suggestion}) => {
-        return `<li><button onclick="suggest('${suggestion}')" class="DocSearch-Prefill" type="button">${suggestion}</button></li>`
+        return `<li><button class="DocSearch-Prefill" type="button">${suggestion}</button></li>`
     })
         
     suggestions = ! suggestions.length

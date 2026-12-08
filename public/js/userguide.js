@@ -65,7 +65,7 @@ function replaceBlockquote(el, regex, getImageAndColorByType) {
         }
 
         const wrapper = document.createElement('div');
-        wrapper.classList = 'bd-callout my-3 mx-auto px-4 py-4 shadow d-lg-flex align-items-center';
+        wrapper.classList = 'bd-callout my-5 mx-auto px-7 py-7 shadow d-lg-flex align-items-center';
 
         /*
         const imageWrapper = document.createElement('div');
@@ -80,7 +80,7 @@ function replaceBlockquote(el, regex, getImageAndColorByType) {
         */
 
         // el.parentNode.insertBefore(wrapper, el);
-        el.parentNode.classList = 'bd-callout my-3 mx-auto px-4 py-4 shadow'
+        el.parentNode.classList = 'bd-callout my-5 mx-auto px-7 py-7 shadow'
 
         // el.innerHTML = str.replace(regex, '');
 

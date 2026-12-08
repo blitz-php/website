@@ -1,37 +1,45 @@
 <aside class="bd-sidebar">
-    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar" aria-labelledby="bdSidebarOffcanvasLabel">
-        <div class="offcanvas-header border-bottom">
-            <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">
-                Browse docs
-            </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
-                data-bs-target="#bdSidebar"></button>
+    <button class="btn-solid theme-inverse rounded-pill px-4 fs-sm lg:d-none mb-3" type="button"
+        data-bs-toggle="drawer" data-bs-target="#bdSidebar" aria-controls="bdSidebar">
+        <svg class="bi me-2" aria-hidden="true">
+            <use href="#list"></use>
+        </svg>
+        <?= __('Parcourir la documentation') ?>
+    </button>
+
+    <dialog class="lg:drawer drawer-bottom" id="bdSidebar" aria-labelledby="bdSidebarDrawerLabel">
+        <div class="drawer-header border-bottom">
+            <h5 class="drawer-title" id="bdSidebarDrawerLabel"><?= __('Documentation') ?></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" data-bs-target="#bdSidebar"
+                aria-label="<?= __('Fermer') ?>"></button>
         </div>
 
-        <div class="offcanvas-body">
-            <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
-                <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
-                    <?php foreach ($indexes as $group => $chapters): ?>
-                    <li class="bd-links-group py-2">
-                        <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold">
-                            <svg class="bi me-2" style="color: var(--bs-indigo)" aria-hidden="true">
-                                <use xlink:href="#book-half"></use>
-                            </svg>
-                            <?= $group ?>
-                        </strong>
+        <div class="drawer-body">
+            <nav class="nav vstack bd-links w-100 pb-3 md:pb-2 lg:pe-2" id="bd-docs-nav"
+                aria-label="<?= __('Navigation de la documentation') ?>">
+                <?php foreach ($indexes as $group => $chapters): ?>
+                <div class="vstack bd-links-group py-2">
+                    <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold">
+                        <svg class="bi me-1" aria-hidden="true">
+                            <use href="#book-half"></use>
+                        </svg>
+                        <?= $group ?>
+                    </strong>
 
-                        <ul class="list-unstyled fw-normal pb-2 small">
-                            <?php foreach ($chapters as $title => $url): ?>
-                            <li>
-                                <a href="<?= $url ?>" class="bd-links-link d-inline-block rounded <?= link_active(trim($url, '/'), 'active', true) ?>"
-                                    aria-current="page"><?= $title ?></a>
-                            </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
+                    <ul class="nav flex-column bd-links-nav">
+                        <?php foreach ($chapters as $title => $url): ?>
+                        <?php $activeClass = link_active(trim($url, '/'), 'active', true); ?>
+                        <li>
+                            <a href="<?= $url ?>" class="nav-link bd-links-link border-0 <?= $activeClass ?>"
+                                <?= $activeClass ? 'aria-current="page"' : '' ?>>
+                                <?= $title ?>
+                            </a>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endforeach; ?>
             </nav>
         </div>
-    </div>
+    </dialog>
 </aside>

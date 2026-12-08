@@ -2,30 +2,33 @@
 
 <?php $this->start('content'); ?>
 
-<div class="container-xxl bd-gutter mt-3 my-md-4 bd-layout">
-        <?= $this->insert('docs/sidebar') ?>
+<div class="2xl:container bd-gutter mt-3 md:my-4 bd-layout">
+        <?= $this->insert('sidebar') ?>
 
-        <main class="bd-main order-1">
-            <div class="bd-intro pt-2 ps-lg-2">
-                <div class="d-md-flex flex-md-row-reverse align-items-center justify-content-between">
-                    <div class="mb-3 mb-md-0 d-flex text-nowrap">
-                        <?php if(($errorPage ?? null) !== true): ?>
-                        <a class="btn btn-sm btn-bd-light rounded-2"
+        <main class="bd-main">
+            <div class="bd-intro pt-5 md:pt-2 lg:ps-2">
+                <h1 class="bd-title mb-0" id="content"><?= $title ?></h1>
+                <div class="bd-subtitle">
+                    <p><?= $description ?? '' ?></p>
+                </div>
+                <?php if (($errorPage ?? null) !== true): ?>
+                <div class="mb-3 md:mb-0 d-flex gap-2 text-nowrap">
+                    <div class="d-flex align-items-center gap-2 px-4 py-3 bg-1 fg-2 fs-sm rounded-5">
+                        <svg class="bi fg-2" aria-hidden="true">
+                            <use href="#github"></use>
+                        </svg>
+                        <a class="fg-2 text-decoration-none"
                             href="https://github.com/blitz-php/docs/blob/<?= $currentVersion ?>/<?= $currentSection ?? 'installation' ?>.md"
                             title="<?= __('Voir et modifier ce fichier sur GitHub') ?>" target="_blank" rel="noopener">
                             <?= __('Voir sur GitHub') ?>
                         </a>
-                        <?php endif; ?>
                     </div>
-                    <h1 class="bd-title mb-0" id="content"><?= $title ?></h1>
                 </div>
-
-                <p class="bd-lead"><?= $description ?? '' ?></p>
+                <?php endif; ?>
             </div>
 
-            <?= $this->insertWhen(($errorPage ?? null) !== true, 'docs/summary') ?>
-            
-            <div class="bd-content ps-lg-2">
+            <div class="bd-content prose lg:ps-2 lg:pt-4">
+                <?= $this->insertWhen(($errorPage ?? null) !== true, 'docs/summary') ?>
                 <?= $this->insertWhen(($errorPage ?? null) !== true, 'docs/deprecation-warning') ?>
             
                 <div id="guide-content">

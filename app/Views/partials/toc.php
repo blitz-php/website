@@ -1,14 +1,21 @@
-<div class="bd-toc mt-3 mb-5 my-lg-0 mb-lg-5 px-sm-1 text-body-secondary">
-    <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
-        data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
-        <?= __('Sur cette page') ?>
-        <svg class="bi d-md-none ms-2" aria-hidden="true">
-            <use xlink:href="<?= get_bi_path('chevron-expand') ?>"></use>
+<div class="lg:d-none d-flex justify-content-center bd-toc-toggle">
+    <button class="btn-solid theme-inverse rounded-pill px-5 fs-sm" type="button" data-bs-toggle="drawer"
+        data-bs-target="#bdTocSidebar" aria-controls="bdTocSidebar">
+        <svg class="bi me-2" aria-hidden="true">
+            <use href="#list"></use>
         </svg>
+        <?= __('Sur cette page') ?>
     </button>
-    <strong class="d-none d-md-block h6 my-2 ms-3"><?= __('Sur cette page') ?></strong>
-    <hr class="d-none d-md-block my-2 ms-3" />
-    <div class="collapse bd-toc-collapse" id="tocContents">
-        <nav id="TableOfContents"></nav>
-    </div>
+</div>
+<div class="bd-toc mt-3 mb-5 lg:my-0 lg:mb-5 sm:px-1">
+    <dialog class="lg:drawer drawer-bottom" id="bdTocSidebar" aria-labelledby="bdTocDrawerLabel">
+        <div class="drawer-header border-bottom">
+            <h5 class="drawer-title" id="bdTocDrawerLabel"><?= __('Sur cette page') ?></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" data-bs-target="#bdTocSidebar"
+                aria-label="<?= __('Fermer') ?>"></button>
+        </div>
+        <div class="drawer-body">
+            <nav id="TableOfContents" aria-label="<?= __('Sommaire de la page') ?>"></nav>
+        </div>
+    </dialog>
 </div>
