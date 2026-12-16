@@ -16,7 +16,7 @@
         }
     },
     "require": {
-        "blitz-php/framework": "^1.0.14-rc",
+        "blitz-php/framework": "^1.0",
         "league/commonmark": "^2.10"
     },
     "require-dev": {
