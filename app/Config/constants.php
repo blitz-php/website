@@ -1,6 +1,6 @@
 <?php 
 
-defined('DEFAULT_VERSION') || define('DEFAULT_VERSION', 'dev');
+defined('DEFAULT_VERSION') || define('DEFAULT_VERSION', '1.x');
 
 if (! defined('SHOW_PROMO')) {
     $int = random_int(1, 3);

@@ -1,7 +1,8 @@
 #!/bin/bash
 
 DOCS_VERSIONS=(
-  dev
+  1.x
+  0.x
 )
 
 for v in "${DOCS_VERSIONS[@]}"; do
